@@ -1,0 +1,154 @@
+[
+    {
+        "id": "1ee302e3f304ebeb",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1efe101febcb9703",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "eae5ec336028e78f",
+        "type": "http in",
+        "z": "1ee302e3f304ebeb",
+        "name": "Telemetry",
+        "url": "/api/sensor",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 340,
+        "y": 240,
+        "wires": [
+            [
+                "05994e75f75e9818",
+                "f96a04cd2e71896c"
+            ]
+        ]
+    },
+    {
+        "id": "eab44a82f210e121",
+        "type": "http response",
+        "z": "1ee302e3f304ebeb",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 700,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "05994e75f75e9818",
+        "type": "debug",
+        "z": "1ee302e3f304ebeb",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "f96a04cd2e71896c",
+        "type": "function",
+        "z": "1ee302e3f304ebeb",
+        "name": "function 1",
+        "func": "msg.clientIP = msg.req.socket.remoteAddress; \nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 240,
+        "wires": [
+            [
+                "eab44a82f210e121",
+                "05994e75f75e9818"
+            ]
+        ]
+    },
+    {
+        "id": "316a44c63570cf9e",
+        "type": "http in",
+        "z": "1efe101febcb9703",
+        "name": "Telemetry",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 240,
+        "wires": [
+            [
+                "b4b0e92d641f6061",
+                "54513119ba5cf4e4"
+            ]
+        ]
+    },
+    {
+        "id": "a94245e6977304c4",
+        "type": "http response",
+        "z": "1efe101febcb9703",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 660,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "b4b0e92d641f6061",
+        "type": "debug",
+        "z": "1efe101febcb9703",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "54513119ba5cf4e4",
+        "type": "function",
+        "z": "1efe101febcb9703",
+        "name": "function 2",
+        "func": "msg.clientIP = msg.req.socket.remoteAddress; \nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 240,
+        "wires": [
+            [
+                "a94245e6977304c4",
+                "b4b0e92d641f6061"
+            ]
+        ]
+    }
+]
